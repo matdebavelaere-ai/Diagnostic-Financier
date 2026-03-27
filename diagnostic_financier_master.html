@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnostic Financier — Cours Master</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:        #1a1a2e;
+    --ink-light:  #3d3d5c;
+    --accent:     #c0392b;
+    --accent2:    #2471a3;
+    --gold:       #b7860b;
+    --paper:      #faf8f4;
+    --paper2:     #f0ece2;
+    --rule:       #d5cfc3;
+    --code-bg:    #1e2030;
+    --code-txt:   #cdd6f4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 17px; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.85;
+    counter-reset: section;
+  }
+
+  /* ── HEADER ─────────────────────────────────────────────── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 4rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,.04) 39px, rgba(255,255,255,.04) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,.04) 39px, rgba(255,255,255,.04) 40px);
+    pointer-events: none;
+  }
+  .header-inner { max-width: 900px; margin: 0 auto; position: relative; }
+  .cours-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: .6rem;
+  }
+  header h1 em { color: var(--gold); font-style: italic; }
+  .subtitle {
+    font-size: 1rem;
+    color: rgba(250,248,244,.65);
+    font-style: italic;
+    max-width: 620px;
+    margin-bottom: 2.5rem;
+  }
+  .meta-strip {
+    display: flex; gap: 2rem; flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,.15);
+    padding-top: 1.2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    color: rgba(250,248,244,.5);
+    letter-spacing: .05em;
+  }
+  .meta-strip span strong { color: rgba(250,248,244,.9); }
+
+  /* ── LAYOUT ──────────────────────────────────────────────── */
+  .page { max-width: 900px; margin: 0 auto; padding: 0 2rem 6rem; }
+
+  /* ── TOC ─────────────────────────────────────────────────── */
+  .toc {
+    background: var(--paper2);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    padding: 2rem 2.2rem;
+    margin: 3rem 0;
+    border-radius: 2px;
+  }
+  .toc h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .78rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+  .toc ol { padding-left: 1.4rem; }
+  .toc li { margin: .35rem 0; }
+  .toc a {
+    color: var(--ink-light);
+    text-decoration: none;
+    font-size: .95rem;
+    transition: color .2s;
+  }
+  .toc a:hover { color: var(--accent); }
+  .toc ol ol { margin-top: .2rem; }
+  .toc ol ol li { font-size: .88rem; color: var(--ink-light); }
+
+  /* ── SECTIONS ────────────────────────────────────────────── */
+  section { margin: 4rem 0; }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    padding-bottom: .6rem;
+    border-bottom: 2px solid var(--rule);
+    counter-increment: section;
+    counter-reset: subsection;
+  }
+  h2::before {
+    content: counter(section, upper-roman) ". ";
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: var(--ink-light);
+    margin: 2.2rem 0 .8rem;
+    counter-increment: subsection;
+  }
+  h3::before {
+    content: counter(section) "." counter(subsection) "  ";
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .85rem;
+    color: var(--gold);
+  }
+
+  h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 1.6rem 0 .5rem;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .82rem;
+    color: var(--accent2);
+  }
+
+  p { margin-bottom: 1rem; }
+
+  /* ── DEFINITION BOX ──────────────────────────────────────── */
+  .def {
+    background: #e8f4fd;
+    border: 1px solid #aed6f1;
+    border-left: 5px solid var(--accent2);
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 2px;
+    position: relative;
+  }
+  .def::before {
+    content: 'Définition';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    display: block;
+    margin-bottom: .5rem;
+    font-weight: 500;
+  }
+  .def p { margin: 0; font-style: italic; }
+
+  /* ── KEY CONCEPT ─────────────────────────────────────────── */
+  .concept {
+    background: #fdf3e7;
+    border: 1px solid #f0c07a;
+    border-left: 5px solid var(--gold);
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 2px;
+  }
+  .concept::before {
+    content: '⚑  Concept clé';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: .5rem;
+    font-weight: 500;
+  }
+
+  /* ── FORMULA ─────────────────────────────────────────────── */
+  .formula {
+    background: var(--code-bg);
+    color: var(--code-txt);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .88rem;
+    padding: 1.2rem 1.8rem;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+    overflow-x: auto;
+    line-height: 1.9;
+  }
+  .formula .label {
+    color: #a6e3a1;
+    font-size: .72rem;
+    display: block;
+    margin-bottom: .3rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+  .formula .eq { color: #89dceb; }
+  .formula .comment { color: #6c7086; font-style: italic; }
+  .formula strong { color: #fab387; }
+
+  /* ── TABLE ───────────────────────────────────────────────── */
+  .table-wrap { overflow-x: auto; margin: 1.8rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem;
+  }
+  thead tr { background: var(--ink); color: var(--paper); }
+  thead th {
+    padding: .75rem 1rem;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  tbody tr:nth-child(even) { background: var(--paper2); }
+  tbody td { padding: .65rem 1rem; border-bottom: 1px solid var(--rule); }
+  tbody tr:hover { background: #e8e0d0; }
+  tfoot td {
+    padding: .65rem 1rem;
+    font-weight: 600;
+    border-top: 2px solid var(--ink);
+    background: #f0ece2;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .85rem;
+  }
+
+  /* ── EXAMPLE BOX ─────────────────────────────────────────── */
+  .example {
+    background: #f4fdf4;
+    border: 1px solid #a9dfbf;
+    border-left: 5px solid #27ae60;
+    padding: 1.3rem 1.5rem;
+    margin: 1.8rem 0;
+    border-radius: 2px;
+  }
+  .example::before {
+    content: '▸  Exemple chiffré';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #27ae60;
+    display: block;
+    margin-bottom: .6rem;
+    font-weight: 500;
+  }
+
+  /* ── WARNING ─────────────────────────────────────────────── */
+  .warn {
+    background: #fdf2f8;
+    border: 1px solid #d7bde2;
+    border-left: 5px solid #8e44ad;
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 2px;
+  }
+  .warn::before {
+    content: '⚠  Point de vigilance';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #8e44ad;
+    display: block;
+    margin-bottom: .5rem;
+    font-weight: 500;
+  }
+
+  /* ── SOURCE ──────────────────────────────────────────────── */
+  cite, .src {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem;
+    color: var(--accent2);
+    font-style: normal;
+    background: rgba(36,113,163,.08);
+    padding: .1em .4em;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  /* ── REFERENCES ──────────────────────────────────────────── */
+  .references {
+    border-top: 2px solid var(--rule);
+    margin-top: 4rem;
+    padding-top: 2rem;
+  }
+  .references h2 {
+    font-size: 1.1rem;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: .15em;
+    color: var(--ink-light);
+    counter-increment: none;
+  }
+  .references h2::before { content: none; }
+  .references ol { padding-left: 1.4rem; }
+  .references li {
+    font-size: .85rem;
+    margin: .6rem 0;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+  .references li strong { color: var(--ink); }
+
+  /* ── PULL QUOTE ──────────────────────────────────────────── */
+  blockquote {
+    border-left: 4px solid var(--gold);
+    margin: 2rem 0;
+    padding: .8rem 1.8rem;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink-light);
+  }
+  blockquote footer {
+    font-style: normal;
+    font-size: .82rem;
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: .4rem;
+    color: var(--gold);
+  }
+
+  /* ── FIGURE ──────────────────────────────────────────────── */
+  figure { margin: 2rem 0; text-align: center; }
+  figcaption {
+    font-size: .8rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ink-light);
+    margin-top: .5rem;
+    font-style: italic;
+  }
+
+  /* ── FUNNEL SVG ──────────────────────────────────────────── */
+  .funnel-wrap { display: flex; justify-content: center; margin: 2rem 0; }
+
+  /* ── RATIO GRID ──────────────────────────────────────────── */
+  .ratio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .ratio-card {
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent2);
+    padding: 1rem 1.2rem;
+    border-radius: 2px;
+    background: var(--paper);
+  }
+  .ratio-card .name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--accent2);
+    margin-bottom: .4rem;
+  }
+  .ratio-card .val {
+    font-size: 1.4rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .ratio-card .sub {
+    font-size: .8rem;
+    color: var(--ink-light);
+    margin-top: .2rem;
+  }
+
+  /* ── TIMELINE ────────────────────────────────────────────── */
+  .timeline { margin: 2rem 0; position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: .5rem; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--rule);
+  }
+  .tl-item { position: relative; margin-bottom: 1.4rem; }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -1.65rem; top: .45rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .tl-item .tl-head {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .78rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-bottom: .2rem;
+  }
+  .tl-item p { margin: 0; font-size: .95rem; }
+
+  /* ── FOOTER ──────────────────────────────────────────────── */
+  footer.page-footer {
+    background: var(--ink);
+    color: rgba(250,248,244,.45);
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .1em;
+    padding: 1.5rem;
+    margin-top: 4rem;
+  }
+
+  @media (max-width: 620px) {
+    .page { padding: 0 1rem 4rem; }
+    header { padding: 2.5rem 1rem 2rem; }
+    h2 { font-size: 1.4rem; }
+    .meta-strip { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ HEADER ═══════════════════════════ -->
+<header>
+  <div class="header-inner">
+    <div class="cours-label">Cours Master · Finance d'entreprise · FIN-501</div>
+    <h1><em>Diagnostic Financier</em><br>Valorisation &amp; Analyse de la Santé d'Entreprise</h1>
+    <p class="subtitle">De l'analyse des états financiers à la formulation d'un diagnostic stratégique complet — méthodes, ratios, valorisation et contextes d'application.</p>
+    <div class="meta-strip">
+      <span><strong>Niveau</strong> · Master 1/2</span>
+      <span><strong>Prérequis</strong> · Comptabilité générale, mathématiques financières</span>
+      <span><strong>Volume horaire</strong> · 36 h CM + TD</span>
+      <span><strong>Références</strong> · Vernimmen, Brealey-Myers, Altman</span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════ BODY ═══════════════════════════ -->
+<div class="page">
+
+<!-- ── TABLE DES MATIÈRES ── -->
+<nav class="toc">
+  <h2>Table des matières</h2>
+  <ol>
+    <li><a href="#intro">Introduction — Qu'est-ce que le diagnostic financier ?</a></li>
+    <li><a href="#contextes">Contextes où le diagnostic financier s'impose</a>
+      <ol>
+        <li><a href="#ctx-m&a">Fusions-acquisitions et cessions (M&A)</a></li>
+        <li><a href="#ctx-credit">Octroi et renouvellement de crédit</a></li>
+        <li><a href="#ctx-invest">Prise de participation et levée de fonds</a></li>
+        <li><a href="#ctx-difficulte">Entreprise en difficulté</a></li>
+        <li><a href="#ctx-interne">Pilotage interne et contrôle de gestion</a></li>
+      </ol>
+    </li>
+    <li><a href="#etats">Lecture des états financiers</a>
+      <ol>
+        <li><a href="#bilan">Le bilan fonctionnel et financier</a></li>
+        <li><a href="#compte">Le compte de résultat — SIG et EBE</a></li>
+        <li><a href="#treso">Le tableau des flux de trésorerie</a></li>
+      </ol>
+    </li>
+    <li><a href="#ratios">Analyse par les ratios</a>
+      <ol>
+        <li><a href="#ratio-struct">Structure financière</a></li>
+        <li><a href="#ratio-rent">Rentabilité</a></li>
+        <li><a href="#ratio-liq">Liquidité et solvabilité</a></li>
+        <li><a href="#ratio-act">Activité et rotation</a></li>
+      </ol>
+    </li>
+    <li><a href="#valorisation">Méthodes de valorisation</a>
+      <ol>
+        <li><a href="#val-dcf">Discounted Cash Flows (DCF)</a></li>
+        <li><a href="#val-multi">Méthode des comparables et multiples</a></li>
+        <li><a href="#val-actif">Approche patrimoniale (ANC retraité)</a></li>
+        <li><a href="#val-synth">Synthèse et fourchette de valeur</a></li>
+      </ol>
+    </li>
+    <li><a href="#scoring">Modèles de score et de détresse financière</a></li>
+    <li><a href="#diagnostic">Formulation du diagnostic financier</a></li>
+    <li><a href="#conclusion">Conclusion — Limites et précautions d'usage</a></li>
+    <li><a href="#refs">Références bibliographiques</a></li>
+  </ol>
+</nav>
+
+<!-- ═══ I. INTRODUCTION ═══ -->
+<section id="intro">
+  <h2>Introduction — Qu'est-ce que le diagnostic financier ?</h2>
+
+  <div class="def">
+    <p>Le <strong>diagnostic financier</strong> est une démarche analytique structurée visant à évaluer la santé économique et financière d'une entreprise à partir de l'exploitation de ses états comptables, de données sectorielles et d'informations qualitatives, en vue de formuler un jugement synthétique sur sa valeur, sa solvabilité, sa rentabilité et ses perspectives. <cite class="src">[Vernimmen, 2023, ch. 9]</cite></p>
+  </div>
+
+  <p>Contrairement à un simple «&nbsp;audit comptable&nbsp;» qui vérifie la conformité des chiffres, le diagnostic financier est un acte d'interprétation économique. Il mobilise plusieurs disciplines :</p>
+
+  <ul style="padding-left:1.6rem; margin-bottom:1rem;">
+    <li>la <strong>comptabilité</strong> (production des états financiers, IFRS ou PCG),</li>
+    <li>la <strong>finance d'entreprise</strong> (valorisation, structure du capital, coût du capital),</li>
+    <li>l'<strong>économie industrielle</strong> (analyse sectorielle, positionnement concurrentiel),</li>
+    <li>la <strong>statistique</strong> (modèles de scoring, analyse en composantes principales).</li>
+  </ul>
+
+  <div class="concept">
+    <p>La démarche suit un entonnoir logique : <strong>Collecte des données → Retraitement comptable → Analyse des ratios → Valorisation → Diagnostic</strong>. Chaque étape conditionne la suivante. Un retraitement comptable erroné (p.&nbsp;ex. capitalisation incorrecte d'un crédit-bail) fausse l'ensemble du diagnostic en aval.</p>
+  </div>
+
+  <blockquote>
+    «&nbsp;La valeur d'une entreprise est la valeur actualisée de ses flux de trésorerie futurs. Tout le reste n'est que commentaire.&nbsp;»
+    <footer>— Adapté de Modigliani &amp; Miller (1958), fondement de la finance moderne.</footer>
+  </blockquote>
+</section>
+
+<!-- ═══ II. CONTEXTES ═══ -->
+<section id="contextes">
+  <h2>Contextes où le diagnostic financier s'impose</h2>
+
+  <p>Le diagnostic financier n'est pas un exercice purement académique. Il est déclenché par des <strong>événements ou des besoins décisionnels précis</strong>, qui en définissent les parties prenantes, la temporalité et le niveau de profondeur requis.</p>
+
+  <h3 id="ctx-m&a">Fusions-acquisitions et cessions (M&A)</h3>
+
+  <p>Le marché mondial du M&A a représenté <strong>3&nbsp;200 milliards USD</strong> de transactions en 2022 selon Refinitiv. Dans ce contexte, le diagnostic financier constitue le cœur de la <em>due diligence</em> financière. <cite class="src">[Lhabitant &amp; Tinguely, 2021]</cite></p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-head">Phase 1 — LOI (Letter of Intent)</div>
+      <p>Diagnostic de haut niveau sur la base d'informations publiques (comptes déposés, rapports annuels). Estimation préliminaire de la valorisation.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-head">Phase 2 — Data Room</div>
+      <p>Accès aux données confidentielles : liasses fiscales, conventions de groupe, contrats clés, passifs éventuels. Diagnostic complet avec retraitements.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-head">Phase 3 — Négociation et ajustements de prix</div>
+      <p>Les conclusions du diagnostic alimentent directement les clauses <em>earn-out</em>, garanties d'actif-passif (GAP) et ajustements post-closing.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-head">Phase 4 — Post-closing</div>
+      <p>Vérification du bilan de clôture d'acquisition, calcul de la <em>completion accounts</em> et activation éventuelle des garanties.</p>
+    </div>
+  </div>
+
+  <h3 id="ctx-credit">Octroi et renouvellement de crédit</h3>
+
+  <p>Les établissements de crédit sont tenus par la réglementation prudentielle (Bâle III, CRR2) d'évaluer le risque de contrepartie avant tout octroi de crédit. <cite class="src">[BCE/ACPR, Orientations EBA/GL/2020/06]</cite></p>
+
+  <p>Le ratio <strong>Dettes Financières Nettes / EBITDA</strong> (ou EBE, en normes françaises) est la métrique centrale des covenants bancaires. Un ratio supérieur à <strong>4×</strong> est typiquement considéré comme un seuil d'alerte pour les entreprises du secteur industriel. Pour les LBO (Leveraged Buy-Out), ce ratio peut atteindre <strong>6 à 7×</strong>, ce qui explique la sensibilité accrue au diagnostic financier dans ce contexte.</p>
+
+  <h3 id="ctx-invest">Prise de participation et levée de fonds</h3>
+
+  <p>Qu'il s'agisse d'un investisseur en capital-risque (VC) dans une startup ou d'un fonds de private equity en croissance, le diagnostic répond à des questions asymétriques :</p>
+
+  <ul style="padding-left:1.6rem; margin-bottom:1rem;">
+    <li><strong>Pour l'investisseur</strong> : quelle est la juste valeur d'entrée ? Les projections sont-elles crédibles ? Quel est le risque de dilution ?</li>
+    <li><strong>Pour l'entreprise</strong> : quel est l'impact de l'opération sur la structure du capital ? La valorisation pré-money est-elle défendable ?</li>
+  </ul>
+
+  <div class="example">
+    <p>En France, le fonds de capital-développement Bpifrance investit typiquement dans des entreprises affichant un taux de croissance du chiffre d'affaires supérieur à <strong>15&nbsp;%/an</strong> sur 3 ans et un EBITDA positif. Le diagnostic financier préalable porte sur la qualité des revenus récurrents (ARR pour les SaaS), la structure de coûts (COGS, R&D, S&M) et la capacité à atteindre le <em>break-even</em> dans les 24 à 36 mois. <cite class="src">[Bpifrance, Rapport annuel 2023]</cite></p>
+  </div>
+
+  <h3 id="ctx-difficulte">Entreprise en difficulté</h3>
+
+  <p>Le droit français des entreprises en difficulté (Livre VI du Code de commerce) prévoit plusieurs procédures qui toutes supposent un diagnostic préalable rigoureux :</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Procédure</th>
+          <th>Déclencheur</th>
+          <th>Diagnostic requis</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Mandat ad hoc</strong></td>
+          <td>Difficultés non insurmontables, état de cessation des paiements non déclaré</td>
+          <td>Diagnostic de liquidité à court terme, négociation avec créanciers</td>
+        </tr>
+        <tr>
+          <td><strong>Conciliation</strong></td>
+          <td>Difficultés avérées ou cessation des paiements ≤ 45 jours</td>
+          <td>Plan de continuation, analyse des flux à 12 mois</td>
+        </tr>
+        <tr>
+          <td><strong>Sauvegarde</strong></td>
+          <td>Difficultés de nature à compromettre la continuité</td>
+          <td>Bilan économique et social, plan de sauvegarde</td>
+        </tr>
+        <tr>
+          <td><strong>Redressement judiciaire</strong></td>
+          <td>Cessation des paiements</td>
+          <td>Bilan économique social et environnemental (art. L631-19)</td>
+        </tr>
+        <tr>
+          <td><strong>Liquidation judiciaire</strong></td>
+          <td>Redressement manifestement impossible</td>
+          <td>Évaluation des actifs réalisables, ordre des créanciers</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="ctx-interne">Pilotage interne et contrôle de gestion</h3>
+
+  <p>Au sein de l'entreprise, le diagnostic financier périodique (trimestriel ou annuel) alimente les <strong>tableaux de bord stratégiques</strong> (Balanced Scorecard, EVA) et les décisions d'allocation de capital. Il constitue la base des <em>business reviews</em> entre la direction financière (CFO) et les directions opérationnelles.</p>
+</section>
+
+<!-- ═══ III. ÉTATS FINANCIERS ═══ -->
+<section id="etats">
+  <h2>Lecture des états financiers</h2>
+
+  <p>Avant tout calcul, les états financiers doivent être <strong>retraités</strong> pour refléter la réalité économique de l'entreprise, indépendamment des choix comptables. Cette phase est souvent sous-estimée et pourtant déterminante.</p>
+
+  <h3 id="bilan">Le bilan fonctionnel et financier</h3>
+
+  <div class="def">
+    <p>Le <strong>bilan fonctionnel</strong> reclasse les postes du bilan selon leur fonction économique (investissement, financement, exploitation) et non selon leur nature comptable. Il permet de mettre en évidence le Fonds de Roulement Net Global (FRNG), le Besoin en Fonds de Roulement (BFR) et la Trésorerie Nette (TN).</p>
+  </div>
+
+  <div class="formula">
+    <span class="label">Relations fondamentales du bilan fonctionnel</span>
+    <span class="eq">FRNG  = Ressources stables − Emplois stables</span><br>
+    <span class="eq">BFR   = Actif circulant d'exploitation − Passif circulant d'exploitation</span><br>
+    <span class="eq">TN    = FRNG − BFR</span><br>
+    <br>
+    <span class="comment">⟹ Si TN &lt; 0 : l'entreprise finance son BFR par des concours bancaires court terme → fragilité structurelle</span>
+  </div>
+
+  <h4>Retraitements courants</h4>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Poste comptable</th><th>Retraitement</th><th>Impact</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Crédit-bail</td><td>Réintégration à l'actif (valeur nette) + dette financière au passif</td><td>↑ immobilisations, ↑ endettement</td></tr>
+        <tr><td>Effets escomptés non échus (EENE)</td><td>Ajout aux créances clients + aux concours bancaires</td><td>↑ BFR, ↑ endettement CT</td></tr>
+        <tr><td>Prime de remboursement des obligations</td><td>Déduction des emprunts obligataires</td><td>↓ endettement</td></tr>
+        <tr><td>Intérêts courus</td><td>Exclusion des dettes financières → à intégrer dans les dettes d'exploitation</td><td>Neutre sur l'endettement net</td></tr>
+        <tr><td>Provisions pour risques (non probables)</td><td>Requalification en quasi-fonds propres</td><td>↑ capitaux propres économiques</td></tr>
+        <tr><td>Actifs incorporels non valorisables (frais d'établissement)</td><td>Déduction des fonds propres</td><td>↓ ANC</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="compte">Le compte de résultat — SIG et EBE</h3>
+
+  <p>Les <strong>Soldes Intermédiaires de Gestion (SIG)</strong> définis par le Plan Comptable Général français permettent de décomposer la formation du résultat et d'identifier les leviers de performance opérationnelle. <cite class="src">[PCG, art. 932-6 ; CRC 2004-06]</cite></p>
+
+  <div class="formula">
+    <span class="label">Cascade des SIG — PCG français</span>
+    <span class="eq">Marge commerciale  = Ventes de marchandises − Coût d'achat des marchandises vendues</span><br>
+    <span class="eq">Production de l'exercice = Production vendue ± Variation de stocks + Production immobilisée</span><br>
+    <span class="eq">Valeur Ajoutée (VA) = Marge commerciale + Production − Consommations en provenance de tiers</span><br>
+    <span class="eq">EBE  = VA − Charges de personnel − Impôts &amp; taxes + Subventions d'exploitation</span><br>
+    <span class="eq">EBIT = EBE − DAP (dotations aux amortissements &amp; provisions) + Reprises</span><br>
+    <span class="eq">Résultat courant = EBIT + Résultat financier</span><br>
+    <span class="eq">Résultat net = Résultat courant + Résultat exceptionnel − IS</span>
+  </div>
+
+  <div class="concept">
+    <p>L'<strong>EBE (Excédent Brut d'Exploitation)</strong>, équivalent français de l'EBITDA, est la mesure centrale du diagnostic. Il représente la trésorerie potentielle générée par l'exploitation avant politique d'investissement et de financement. Un EBE positif et croissant est le premier signe d'une entreprise économiquement viable. <cite class="src">[Vernimmen, 2023, p. 246]</cite></p>
+  </div>
+
+  <div class="example">
+    <p><strong>Illustration numérique — entreprise industrielle fictive «&nbsp;MechProd SA&nbsp;»</strong><br>
+    CA = 12,4 M€ / Achats et charges externes = 7,1 M€ / Charges de personnel = 2,8 M€ / DAP = 0,6 M€<br>
+    → VA = 12,4 − 7,1 = <strong>5,3 M€</strong> (taux de VA = 42,7&nbsp;%)<br>
+    → EBE = 5,3 − 2,8 − 0,1 (impôts &amp; taxes) = <strong>2,4 M€</strong> (marge EBE = 19,4&nbsp;%)<br>
+    → EBIT = 2,4 − 0,6 = <strong>1,8 M€</strong> (marge EBIT = 14,5&nbsp;%)<br>
+    Une marge EBE de ~20&nbsp;% est élevée dans le secteur industriel (médiane sectorielle ≈ 12&nbsp;% selon Banque de France FIBEN 2022).</p>
+  </div>
+
+  <h3 id="treso">Le tableau des flux de trésorerie</h3>
+
+  <div class="def">
+    <p>Le <strong>tableau des flux de trésorerie (TFT)</strong>, obligatoire en IFRS (IAS 7) et recommandé en normes françaises pour les grandes entreprises, décompose la variation de trésorerie en trois catégories : flux opérationnels (CFO), flux d'investissement (CFI) et flux de financement (CFF).</p>
+  </div>
+
+  <div class="formula">
+    <span class="label">Méthode indirecte (la plus courante)</span>
+    <strong>CFO</strong> = Résultat net + DAP + Variation de BFR<br>
+    <strong>CFI</strong> = − Investissements (CAPEX) + Produits de cessions<br>
+    <strong>CFF</strong> = Nouveaux emprunts − Remboursements − Dividendes<br>
+    <br>
+    <strong>Free Cash Flow (FCF)</strong> = CFO − CAPEX de maintien<br>
+    <span class="comment">⟹ Le FCF est la mesure centrale de la valorisation DCF</span>
+  </div>
+
+  <div class="warn">
+    <p>Un résultat net positif <strong>ne garantit pas</strong> des flux de trésorerie positifs. Une croissance forte peut générer un BFR croissant qui absorbe la totalité de l'EBE (effet ciseau). C'est le piège classique des PME en forte croissance : elles font faillite «&nbsp;par le succès&nbsp;». Ce phénomène est documenté empiriquement par le rapport AFDCC (2022) qui montre que <strong>53&nbsp;% des défaillances</strong> d'entreprises surviennent en phase de croissance.</p>
+  </div>
+</section>
+
+<!-- ═══ IV. RATIOS ═══ -->
+<section id="ratios">
+  <h2>Analyse par les ratios</h2>
+
+  <p>Un ratio isolé n'a pas de sens. Il prend sa signification dans trois comparaisons : <strong>évolution temporelle</strong> (trend sur 3–5 ans), <strong>benchmark sectoriel</strong> (médiane FIBEN ou Banque de France), <strong>normes contractuelles</strong> (covenants bancaires). <cite class="src">[Banque de France, base FIBEN 2023]</cite></p>
+
+  <h3 id="ratio-struct">Structure financière</h3>
+
+  <div class="ratio-grid">
+    <div class="ratio-card">
+      <div class="name">Levier financier</div>
+      <div class="val">DFN / EBE</div>
+      <div class="sub">Seuil d'alerte &gt; 3× (hors LBO). Norme LBO : 4–7×</div>
+    </div>
+    <div class="ratio-card">
+      <div class="name">Autonomie financière</div>
+      <div class="val">CP / Total Passif</div>
+      <div class="sub">Seuil minimal recommandé : 20–25&nbsp;%</div>
+    </div>
+    <div class="ratio-card">
+      <div class="name">Couverture des intérêts</div>
+      <div class="val">EBIT / Charges financières</div>
+      <div class="sub">Covenant typique &gt; 3× (DSCR &gt; 1,2× pour immobilier)</div>
+    </div>
+    <div class="ratio-card">
+      <div class="name">Taux d'endettement</div>
+      <div class="val">DFN / CP</div>
+      <div class="sub">Gearing. Alerte &gt; 100&nbsp;%</div>
+    </div>
+  </div>
+
+  <div class="formula">
+    <span class="label">Dette Financière Nette (DFN)</span>
+    <strong>DFN</strong> = Emprunts LT + Emprunts CT + Concours bancaires − Disponibilités − Valeurs mobilières de placement<br>
+    <span class="comment">⟹ Les EENE et les engagements de crédit-bail retraités doivent être inclus</span>
+  </div>
+
+  <h3 id="ratio-rent">Rentabilité</h3>
+
+  <p>On distingue la rentabilité <strong>économique</strong> (avant structure de financement) de la rentabilité <strong>financière</strong> (pour l'actionnaire), reliées par l'<em>effet de levier</em>.</p>
+
+  <div class="formula">
+    <span class="label">Décomposition de la rentabilité (équation de Dupont)</span>
+    <strong>ROE</strong> = Résultat net / Capitaux propres<br>
+    <span class="eq">ROE = Marge nette × Rotation de l'actif × Levier financier</span><br>
+    <span class="eq">    = (RN/CA) × (CA/Actif total) × (Actif total/CP)</span><br>
+    <br>
+    <strong>ROCE</strong> = EBIT × (1−t) / Capital employé   <span class="comment">← rentabilité économique après IS</span><br>
+    <strong>Capital employé</strong> = Actif immobilisé + BFR<br>
+    <br>
+    <span class="eq">Effet de levier : ROE = ROCE + (ROCE − coût de la dette) × Gearing</span><br>
+    <span class="comment">⟹ Le levier amplifie la ROE si ROCE &gt; coût de la dette (r). Il la détériore si ROCE &lt; r</span>
+  </div>
+
+  <div class="example">
+    <p><strong>MechProd SA (suite)</strong><br>
+    EBIT = 1,8 M€ / t = 25&nbsp;% / Capital employé = 8,2 M€ / CP = 4,5 M€ / DFN = 3,7 M€ / Coût de la dette = 4,2&nbsp;%<br>
+    → ROCE = 1,8 × 0,75 / 8,2 = <strong>16,5&nbsp;%</strong><br>
+    → Gearing = 3,7 / 4,5 = <strong>82&nbsp;%</strong><br>
+    → ROE = 16,5&nbsp;% + (16,5&nbsp;% − 4,2&nbsp;%) × 0,82 = 16,5&nbsp;% + 10,1&nbsp;% = <strong>26,6&nbsp;%</strong><br>
+    L'effet de levier est positif (+10,1 pts) car ROCE (16,5&nbsp;%) &gt;&gt; coût de la dette nette d'IS (4,2&nbsp;% × 0,75 = 3,15&nbsp;%).</p>
+  </div>
+
+  <h3 id="ratio-liq">Liquidité et solvabilité</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Ratio</th><th>Formule</th><th>Norme indicative</th><th>Interprétation</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Liquidité générale</strong></td><td>Actif circulant / Passif CT</td><td>&gt; 1,5</td><td>Couverture globale des dettes CT</td></tr>
+        <tr><td><strong>Liquidité réduite</strong></td><td>(AC − Stocks) / Passif CT</td><td>&gt; 1,0</td><td>Solvabilité sans liquidation des stocks</td></tr>
+        <tr><td><strong>Liquidité immédiate</strong></td><td>Disponibilités / Passif CT</td><td>&gt; 0,2</td><td>Couverture instantanée (très prudent)</td></tr>
+        <tr><td><strong>Capacité de remboursement</strong></td><td>DFN / CAF</td><td>&lt; 4 ans</td><td>Durée théorique pour rembourser la dette</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="def">
+    <p>La <strong>Capacité d'Autofinancement (CAF)</strong> est le flux de trésorerie potentiel généré par l'activité : CAF = Résultat net + DAP − Reprises + VCEAC (valeurs comptables des éléments d'actif cédés) − Produits de cession. Elle diffère du CFO car elle ne tient pas compte de la variation du BFR.</p>
+  </div>
+
+  <h3 id="ratio-act">Activité et rotation</h3>
+
+  <div class="formula">
+    <span class="label">Ratios de rotation — en jours de chiffre d'affaires HT</span>
+    <strong>DIO</strong> (Days Inventory Outstanding) = Stocks / (CA HT / 365)<br>
+    <strong>DSO</strong> (Days Sales Outstanding)      = Créances clients TTC / (CA TTC / 365)<br>
+    <strong>DPO</strong> (Days Payable Outstanding)    = Dettes fournisseurs TTC / (Achats TTC / 365)<br>
+    <br>
+    <strong>BFR en jours CA</strong> = DIO + DSO − DPO<br>
+    <span class="comment">⟹ Objectif : minimiser DIO et DSO, maximiser DPO (dans la limite des délais légaux LME 2008 : 60 j nets ou 45 j fin de mois)</span>
+  </div>
+
+  <div class="example">
+    <p><strong>MechProd SA (suite)</strong> — CA = 12,4 M€ HT, Stocks = 1,8 M€, Créances clients TTC = 2,6 M€, Dettes fournisseurs TTC = 1,1 M€<br>
+    → DSO = (2,6 / (12,4 × 1,2)) × 365 = <strong>64 jours</strong> (au-dessus de la limite LME : risque juridique)<br>
+    → DPO = (1,1 / (7,1 × 1,2)) × 365 = <strong>47 jours</strong><br>
+    → DIO ≈ 53 jours<br>
+    → BFR = 53 + 64 − 47 = <strong>70 jours CA</strong> — soit 70/365 × 12,4 M€ = <strong>2,38 M€</strong> de trésorerie immobilisée.</p>
+  </div>
+</section>
+
+<!-- ═══ V. VALORISATION ═══ -->
+<section id="valorisation">
+  <h2>Méthodes de valorisation</h2>
+
+  <p>La valorisation est la traduction monétaire du diagnostic. Elle vise à estimer la <strong>Valeur d'Entreprise (VE ou EV, <em>Enterprise Value</em>)</strong> et la <strong>Valeur des Capitaux Propres (Equity Value)</strong>. La relation fondamentale est :</p>
+
+  <div class="formula">
+    <span class="label">Bridge EV → Equity Value</span>
+    <strong>Equity Value</strong> = Enterprise Value − Dette Financière Nette + Actifs hors exploitation (trésorerie excédentaire, participations)
+  </div>
+
+  <h3 id="val-dcf">Discounted Cash Flows (DCF)</h3>
+
+  <div class="def">
+    <p>La méthode DCF valorise l'entreprise à la somme de ses <strong>Free Cash Flows futurs actualisés</strong> au taux WACC (<em>Weighted Average Cost of Capital</em>), augmentée d'une <strong>valeur terminale</strong> représentant la création de valeur au-delà de l'horizon de projection explicite. <cite class="src">[Brealey, Myers &amp; Allen, <em>Principles of Corporate Finance</em>, 14e éd., ch. 4–9]</cite></p>
+  </div>
+
+  <div class="formula">
+    <span class="label">Formule DCF générale</span>
+    <strong>EV</strong> = Σ [FCFt / (1 + WACC)^t]  +  [VT / (1 + WACC)^n]<br>
+    <br>
+    <span class="eq">FCFt = EBIT × (1−t) + DAP − ΔBFR − CAPEX</span><br>
+    <span class="eq">VT   = FCFn+1 / (WACC − g)     ← Modèle de Gordon-Shapiro</span><br>
+    <br>
+    <strong>WACC</strong> = [E/(E+D)] × Ke  +  [D/(E+D)] × Kd × (1−t)<br>
+    <span class="eq">Ke = Rf + β × (Rm − Rf)        ← CAPM (Sharpe, 1964)</span><br>
+    <span class="comment">Rf = taux sans risque (OAT 10 ans ≈ 3,2&nbsp;% en mars 2024) / Rm−Rf = prime de risque marché ≈ 5,5&nbsp;% (Damodaran, 2024)</span>
+  </div>
+
+  <h4>Le bêta : mesure du risque systématique</h4>
+  <p>Le bêta (β) mesure la sensibilité des rendements de l'entreprise aux rendements du marché. En pratique, on utilise un <strong>β désendetté</strong> (β asset) issu de comparables cotés, puis ré-endetté selon la structure de capital cible :</p>
+
+  <div class="formula">
+    <span class="label">Formule de Hamada (1972)</span>
+    <span class="eq">β_levered = β_unlevered × [1 + (1−t) × (D/E)]</span>
+  </div>
+
+  <div class="example">
+    <p><strong>MechProd SA — Valorisation DCF simplifiée (horizon 5 ans)</strong><br>
+    Hypothèses : WACC = 9,5&nbsp;% / g (perpétuité) = 2&nbsp;% / FCF année 1 = 1,2 M€ / croissance FCF = 8&nbsp;%/an sur 5 ans<br><br>
+    FCF projetés (M€) : 1,20 — 1,30 — 1,40 — 1,51 — 1,63<br>
+    Σ FCF actualisés = 1,10 + 1,08 + 1,06 + 1,05 + 1,03 = <strong>5,32 M€</strong><br>
+    Valeur terminale brute = FCF6 / (WACC − g) = 1,76 / (0,095 − 0,02) = 23,5 M€<br>
+    VT actualisée = 23,5 / (1,095)^5 = <strong>14,9 M€</strong><br>
+    <strong>EV = 5,32 + 14,9 = 20,2 M€</strong> → Equity Value = 20,2 − 3,7 (DFN) = <strong>16,5 M€</strong><br>
+    Sensibilité : ± 0,5 pt de WACC → EV varie de ±2,8 M€ (±14&nbsp;%). La valeur terminale représente 74&nbsp;% de l'EV : la qualité des hypothèses long-terme est déterminante.</p>
+  </div>
+
+  <div class="warn">
+    <p>La valeur terminale représente typiquement <strong>60 à 80&nbsp;%</strong> de la valeur totale d'entreprise dans un DCF (Koller, Goedhart &amp; Wessels, <em>Valuation</em>, 7e éd., McKinsey, 2020). Cette prépondérance implique que le taux de croissance perpétuel <em>g</em> est le paramètre le plus sensible du modèle. Un écart de 0,5 pt sur <em>g</em> peut modifier la valorisation de 10 à 15&nbsp;%.</p>
+  </div>
+
+  <h3 id="val-multi">Méthode des comparables et multiples</h3>
+
+  <p>La méthode des multiples valorise l'entreprise par analogie avec des entreprises comparables cotées (<em>trading comparables</em>) ou des transactions récentes dans le même secteur (<em>transaction comparables</em>). <cite class="src">[Damodaran, <em>Investment Valuation</em>, 3e éd., 2012, ch. 7]</cite></p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Multiple</th><th>Formule</th><th>Avantage</th><th>Secteurs typiques</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>VE/EBITDA</strong></td><td>EV / EBITDA (ou EBE)</td><td>Neutralise la politique d'amortissement et la structure financière</td><td>Industrie, distribution, télécoms</td></tr>
+        <tr><td><strong>VE/EBIT</strong></td><td>EV / EBIT</td><td>Tient compte de l'intensité capitalistique</td><td>Industrie lourde, énergie</td></tr>
+        <tr><td><strong>VE/CA</strong></td><td>EV / CA</td><td>Utile quand l'EBITDA est nul ou négatif</td><td>Startups, SaaS (avec ARR)</td></tr>
+        <tr><td><strong>PER</strong></td><td>Cours / BPA</td><td>Simple, reflète les anticipations du marché</td><td>Grandes capitalisations</td></tr>
+        <tr><td><strong>Price/Book</strong></td><td>Capitalisation / Fonds propres</td><td>Ancrage dans l'actif net</td><td>Banques, assurances, foncières</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="example">
+    <p><strong>MechProd SA — Multiple VE/EBITDA</strong><br>
+    Échantillon de 6 comparables cotés (secteur équipementiers industriels mid-cap français) : médiane VE/EBITDA = <strong>7,8×</strong> (Q1 = 6,5× / Q3 = 9,2×)<br>
+    EBE retraité de MechProd = 2,4 M€<br>
+    → EV médiane = 7,8 × 2,4 = <strong>18,7 M€</strong> / Fourchette : [15,6 ; 22,1] M€<br>
+    → Equity Value médiane = 18,7 − 3,7 = <strong>15,0 M€</strong><br>
+    En cohérence avec la DCF (16,5 M€) : convergence des deux méthodes, signe de robustesse.</p>
+  </div>
+
+  <h3 id="val-actif">Approche patrimoniale (Actif Net Comptable Réévalué)</h3>
+
+  <div class="def">
+    <p>L'<strong>Actif Net Comptable Réévalué (ANCR)</strong> valorise l'entreprise à partir de la valeur de marché de ses actifs nets de ses dettes. Il intègre les plus-values latentes sur actifs (immobilier, brevets, marques) et corrige les moins-values (provisions insuffisantes, actifs obsolètes). C'est une approche de <em>liquidation</em> ou de <em>reconstitution</em>.</p>
+  </div>
+
+  <div class="formula">
+    <span class="label">ANCR</span>
+    <strong>ANCR</strong> = ANC comptable + Plus-values latentes − Moins-values latentes − Impôts différés sur plus-values × t<br>
+    <strong>ANC</strong> = Total actif − Actifs fictifs − Total dettes (y.c. provisions)
+  </div>
+
+  <p>Cette méthode est pertinente pour les sociétés foncières, les <em>holdings</em>, les entreprises en cessation d'activité ou celles dont la valeur repose essentiellement sur des actifs tangibles. Elle est généralement considérée comme un <strong>plancher de valorisation</strong> pour une entreprise en exploitation.</p>
+
+  <h3 id="val-synth">Synthèse et fourchette de valeur</h3>
+
+  <p>En pratique, le banquier d'affaires ou l'analyste combine plusieurs méthodes dans un graphique en «&nbsp;football field&nbsp;» (représentation en barre horizontale des fourchettes de valorisation).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Méthode</th><th>Equity Value basse (M€)</th><th>Equity Value haute (M€)</th><th>Pondération indicative</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>DCF (sensibilité WACC ± 0,5 pt, g ± 0,25 pt)</td><td>13,5</td><td>20,0</td><td>40–50&nbsp;%</td></tr>
+        <tr><td>Comparables boursiers VE/EBITDA</td><td>11,9</td><td>18,4</td><td>30–40&nbsp;%</td></tr>
+        <tr><td>Transactions comparables (prime de contrôle ~20&nbsp;%)</td><td>14,3</td><td>22,1</td><td>20–30&nbsp;%</td></tr>
+        <tr><td>ANCR (plancher)</td><td>8,2</td><td>9,5</td><td>Référence basse</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td colspan="2"><strong>Fourchette de valorisation retenue</strong></td><td colspan="2"><strong>14,0 — 18,5 M€</strong></td></tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ VI. SCORING ═══ -->
+<section id="scoring">
+  <h2>Modèles de score et de détresse financière</h2>
+
+  <p>Les modèles de score sont des outils <strong>quantitatifs et prédictifs</strong> qui combinent plusieurs ratios financiers en un indicateur synthétique permettant d'évaluer la probabilité de défaillance d'une entreprise. Ils complètent utilement l'analyse par ratios, particulièrement dans un contexte de financement ou de surveillance des contreparties.</p>
+
+  <h3>Le Z-score d'Altman (1968)</h3>
+
+  <p>Edward Altman (NYU Stern) a développé en 1968 un modèle discriminant multivarié à partir d'un échantillon de <strong>66 entreprises</strong> américaines (33 défaillantes, 33 saines). <cite class="src">[Altman, E.I., «&nbsp;Financial Ratios, Discriminant Analysis and the Prediction of Corporate Bankruptcy&nbsp;», <em>Journal of Finance</em>, 23(4), 1968, pp. 589–609]</cite></p>
+
+  <div class="formula">
+    <span class="label">Z-score d'Altman (version entreprises manufacturières cotées)</span>
+    <strong>Z = 1,2·X₁ + 1,4·X₂ + 3,3·X₃ + 0,6·X₄ + 1,0·X₅</strong><br>
+    <br>
+    X₁ = Fonds de roulement / Actif total<br>
+    X₂ = Résultats non distribués / Actif total         <span class="comment">(proxy de l'historique de profitabilité)</span><br>
+    X₃ = EBIT / Actif total                             <span class="comment">(rentabilité économique brute)</span><br>
+    X₄ = Capitalisation boursière / Dettes totales<br>
+    X₅ = CA / Actif total                               <span class="comment">(rotation de l'actif)</span><br>
+    <br>
+    <span class="comment">Z &gt; 2,99 → zone sûre / 1,81 &lt; Z &lt; 2,99 → zone grise / Z &lt; 1,81 → zone de détresse</span>
+  </div>
+
+  <h3>Le score de la Banque de France</h3>
+
+  <p>La Banque de France a développé des modèles de score adaptés aux entreprises françaises, actualisés régulièrement. Le <strong>score BDFI</strong> (depuis 2014) intègre des variables financières et comportementales (incidents de paiement). Ces scores alimentent la cotation Banque de France (de 3++ à P), utilisée comme signal de risque par les établissements de crédit. <cite class="src">[Banque de France, «&nbsp;Les cotations Banque de France&nbsp;», Note méthodologique, 2023]</cite></p>
+
+  <div class="example">
+    <p><strong>MechProd SA — Z-score d'Altman (adapté PME non cotée)</strong><br>
+    X₁ = BFR / Actif = 2,38 / 10,2 = 0,233<br>
+    X₂ = Réserves / Actif = 2,1 / 10,2 = 0,206<br>
+    X₃ = EBIT / Actif = 1,8 / 10,2 = 0,176<br>
+    X₄ = CP / DFT = 4,5 / 5,7 = 0,789 (substitut à la capitalisation boursière)<br>
+    X₅ = CA / Actif = 12,4 / 10,2 = 1,216<br>
+    Z = 1,2(0,233) + 1,4(0,206) + 3,3(0,176) + 0,6(0,789) + 1,0(1,216) = 0,28 + 0,29 + 0,58 + 0,47 + 1,22 = <strong>Z = 2,84</strong><br>
+    → Zone grise (1,81–2,99). Entreprise viable mais à surveiller — cohérent avec un levier DFN/EBE de 1,5× acceptable mais en limite de zone de confort.</p>
+  </div>
+</section>
+
+<!-- ═══ VII. DIAGNOSTIC ═══ -->
+<section id="diagnostic">
+  <h2>Formulation du diagnostic financier</h2>
+
+  <p>Le diagnostic financier est un document de synthèse qui agrège l'ensemble des analyses précédentes en un <strong>jugement structuré, argumenté et orienté vers la décision</strong>. Il ne se résume pas à une liste de ratios : c'est un récit économique.</p>
+
+  <h3>Structure type d'un rapport de diagnostic</h3>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-head">1. Présentation de l'entreprise et de son environnement</div>
+      <p>Secteur, position concurrentielle (parts de marché, barrières à l'entrée), modèle économique, actionnariat, gouvernance. Analyse PESTEL et forces de Porter si pertinents.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-head">2. Analyse de l'activité et de la profitabilité</div>
+      <p>Évolution du CA, des marges (brute, EBITDA, EBIT, nette) sur 3–5 ans. Identification des drivers de croissance et des leviers de marge. Comparaison sectorielle.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-head">3. Analyse de la structure financière</div>
+      <p>Niveau et qualité de l'endettement (maturité, taux fixe/variable, covenants). Adéquation emplois-ressources. FRNG, BFR, trésorerie.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-head">4. Analyse des flux de trésorerie</div>
+      <p>Capacité à générer du FCF. Politique d'investissement (CAPEX/amortissements). Politique de distribution. Évolution du BFR.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-head">5. Valorisation</div>
+      <p>Football field synthétisant les fourchettes de valeur par méthode. Positionnement par rapport aux transactions récentes du secteur.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-head">6. Points forts, points de vigilance et recommandations</div>
+      <p>Synthèse SWOT financière. Risques identifiés (concentrations client/fournisseur, passifs éventuels, dette à refinancer). Leviers d'amélioration.</p>
+    </div>
+  </div>
+
+  <h3>Les dimensions du diagnostic : la matrice SAFE</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Dimension</th><th>Acronyme</th><th>Questions clés</th><th>Ratios / indicateurs</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Solvabilité</strong></td><td>S</td>
+          <td>L'entreprise peut-elle honorer ses dettes à long terme ?</td>
+          <td>Gearing, DFN/EBITDA, couverture des intérêts</td>
+        </tr>
+        <tr>
+          <td><strong>Autonomie</strong></td><td>A</td>
+          <td>Quelle est la dépendance vis-à-vis des tiers financeurs ?</td>
+          <td>Autonomie financière, ratio de levier, structure de l'actionnaire</td>
+        </tr>
+        <tr>
+          <td><strong>Flux</strong></td><td>F</td>
+          <td>L'activité génère-t-elle de la trésorerie de façon récurrente ?</td>
+          <td>FCF yield, Cash Conversion Cycle, CFO/EBITDA</td>
+        </tr>
+        <tr>
+          <td><strong>Efficacité</strong></td><td>E</td>
+          <td>Les capitaux investis sont-ils rémunérés au-delà du coût du capital ?</td>
+          <td>ROCE, ROE, EVA = NOPAT − WACC × Capital employé</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="concept">
+    <p>La notion d'<strong>EVA (Economic Value Added)</strong>, développée par Stern &amp; Stewart (1991), est la mesure la plus directe de la création de valeur : <strong>EVA = NOPAT − WACC × Capital Employé</strong>. Une EVA positive signifie que l'entreprise crée de la valeur au-delà de la rémunération de tous ses apporteurs de capitaux (dette et fonds propres). Une EVA négative, même avec un résultat net positif, indique une destruction de valeur économique. <cite class="src">[Stewart, G.B., <em>The Quest for Value</em>, Harper Business, 1991]</cite></p>
+  </div>
+
+  <div class="example">
+    <p><strong>MechProd SA — EVA</strong><br>
+    NOPAT = EBIT × (1−t) = 1,8 × 0,75 = 1,35 M€<br>
+    Capital employé = 8,2 M€ / WACC = 9,5&nbsp;%<br>
+    Charge en capital = 8,2 × 9,5&nbsp;% = 0,779 M€<br>
+    <strong>EVA = 1,35 − 0,779 = +0,571 M€</strong><br>
+    MechProd crée de la valeur économique. Le spread ROCE − WACC = 16,5&nbsp;% − 9,5&nbsp;% = +7 pts est confortable.</p>
+  </div>
+</section>
+
+<!-- ═══ VIII. CONCLUSION ═══ -->
+<section id="conclusion">
+  <h2>Conclusion — Limites et précautions d'usage</h2>
+
+  <p>Le diagnostic financier est un outil puissant mais non infaillible. Ses principales limites sont :</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Limite</th><th>Description</th><th>Précaution</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Rétrospection</strong></td>
+          <td>Les données comptables sont historiques. Elles ne reflètent pas les ruptures futures (changement de marché, disruption technologique).</td>
+          <td>Compléter par une analyse prospective (business plan, scénarios)</td>
+        </tr>
+        <tr>
+          <td><strong>Manipulation comptable</strong></td>
+          <td>Les politiques comptables (amortissements, provisions, reconnaissance du CA) peuvent masquer la réalité économique.</td>
+          <td>Retraitements systématiques, attention aux changements de méthode (<em>red flags</em>)</td>
+        </tr>
+        <tr>
+          <td><strong>Normes comptables</strong></td>
+          <td>Les comparaisons IFRS vs PCG sont délicates (IFRS 16 sur les leases, IAS 38 sur les incorporels…).</td>
+          <td>Homogénéiser le référentiel avant toute comparaison</td>
+        </tr>
+        <tr>
+          <td><strong>Actifs immatériels</strong></td>
+          <td>Le capital humain, la marque, les données, les brevets sont souvent sous-valorisés ou absents du bilan.</td>
+          <td>Intégrer une valorisation extra-financière (ESG, capital immatériel)</td>
+        </tr>
+        <tr>
+          <td><strong>Dynamique sectorielle</strong></td>
+          <td>Un ratio «&nbsp;normal&nbsp;» dans un secteur peut être pathologique dans un autre.</td>
+          <td>Utiliser systématiquement des benchmarks sectoriels (FIBEN, Amadeus, Bloomberg)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <blockquote>
+    «&nbsp;All models are wrong, but some are useful.&nbsp;»
+    <footer>— George E.P. Box, statisticien, 1976 — pleinement applicable aux modèles de valorisation.</footer>
+  </blockquote>
+
+  <p>Le diagnostic financier ne produit pas <em>la</em> vérité, mais un <strong>jugement raisonné et argumenté</strong>, fondé sur une méthodologie transparente et des hypothèses explicites. Sa valeur réside autant dans les questions qu'il pose que dans les réponses qu'il apporte. C'est en ce sens qu'il constitue un outil d'aide à la décision irremplaçable pour tout dirigeant, investisseur ou analyste.</p>
+</section>
+
+<!-- ═══ RÉFÉRENCES ═══ -->
+<section class="references" id="refs">
+  <h2>Références bibliographiques</h2>
+  <ol>
+    <li><strong>Vernimmen, P., Quiry, P. &amp; Le Fur, Y.</strong> — <em>Finance d'entreprise</em>, 22e édition, Dalloz, 2023. Référence francophone incontournable, mise à jour annuellement.</li>
+    <li><strong>Brealey, R.A., Myers, S.C. &amp; Allen, F.</strong> — <em>Principles of Corporate Finance</em>, 14e édition, McGraw-Hill, 2022. La référence internationale en finance d'entreprise.</li>
+    <li><strong>Damodaran, A.</strong> — <em>Investment Valuation: Tools and Techniques for Determining the Value of Any Asset</em>, 3e édition, Wiley Finance, 2012. Base de données de primes de risque et bêtas disponibles sur <em>pages.stern.nyu.edu/~adamodar</em>.</li>
+    <li><strong>Koller, T., Goedhart, M. &amp; Wessels, D.</strong> — <em>Valuation: Measuring and Managing the Value of Companies</em>, 7e édition, McKinsey &amp; Company / Wiley, 2020.</li>
+    <li><strong>Altman, E.I.</strong> — «&nbsp;Financial Ratios, Discriminant Analysis and the Prediction of Corporate Bankruptcy&nbsp;», <em>Journal of Finance</em>, vol. 23, n° 4, septembre 1968, pp. 589–609.</li>
+    <li><strong>Stewart, G.B.</strong> — <em>The Quest for Value: The EVA Management Guide</em>, Harper Business, 1991.</li>
+    <li><strong>Banque de France</strong> — <em>La cotation des entreprises par la Banque de France</em>, Note méthodologique, 2023. Disponible sur <em>banque-france.fr</em>.</li>
+    <li><strong>Banque de France — base FIBEN</strong> — Statistiques sectorielles sur les ratios financiers des PME et ETI françaises, millésime 2022.</li>
+    <li><strong>Hamada, R.S.</strong> — «&nbsp;The Effect of the Firm's Capital Structure on the Systematic Risk of Common Stocks&nbsp;», <em>Journal of Finance</em>, vol. 27, n° 2, 1972, pp. 435–452.</li>
+    <li><strong>Modigliani, F. &amp; Miller, M.H.</strong> — «&nbsp;The Cost of Capital, Corporation Finance and the Theory of Investment&nbsp;», <em>American Economic Review</em>, vol. 48, n° 3, juin 1958, pp. 261–297.</li>
+    <li><strong>Sharpe, W.F.</strong> — «&nbsp;Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk&nbsp;», <em>Journal of Finance</em>, vol. 19, n° 3, 1964, pp. 425–442.</li>
+    <li><strong>AFDCC (Association Française des Credit Managers &amp; Conseils)</strong> — <em>Baromètre du risque client</em>, 2022.</li>
+    <li><strong>Bpifrance</strong> — <em>Rapport annuel 2023</em>. Disponible sur <em>bpifrance.fr</em>.</li>
+    <li><strong>EBA (European Banking Authority)</strong> — <em>Guidelines on loan origination and monitoring (EBA/GL/2020/06)</em>, mai 2020.</li>
+  </ol>
+</section>
+
+</div>
+
+<footer class="page-footer">
+  FIN-501 · Diagnostic Financier · Cours Master · © 2024 — Toute reproduction à des fins pédagogiques autorisée avec mention de la source
+</footer>
+
+</body>
+</html>
